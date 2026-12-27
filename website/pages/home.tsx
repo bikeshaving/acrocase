@@ -58,7 +58,22 @@ export function HomePage() {
 					.tagline {
 						font-size: 1.25rem;
 						color: #666;
+						margin-bottom: 1.5rem;
+					}
+					.star {
+						display: inline-block;
 						margin-bottom: 2rem;
+						padding: 0.5rem 1rem;
+						background: #fff;
+						border: 1px solid #e0e0e0;
+						border-radius: 8px;
+						color: #1a1a1a;
+						font-weight: 600;
+					}
+					.star:hover {
+						border-color: #1976d2;
+						color: #1976d2;
+						text-decoration: none;
 					}
 					code {
 						background: #f0f0f0;
@@ -182,6 +197,7 @@ export function HomePage() {
 					<p class="tagline">
 						<strong class="acro">A</strong>cronyms <strong class="acro">C</strong>onsistently <strong class="acro">R</strong>etain <strong class="acro">O</strong>riginal <strong>Case</strong>
 					</p>
+					<a class="star" href="https://github.com/bikeshaving/acrocase">★ Star on GitHub</a>
 
 					<p>
 						<Acro>The web platform has hundreds of APIs that contain acronyms. With remarkable consistency, those acronyms are kept uppercase:</Acro>{" "}
@@ -363,6 +379,9 @@ export default [
 					<footer>
 						<p>
 							<Acro>ACROCase</Acro> is a name for a convention the web platform established decades ago.
+						</p>
+						<p>
+							A <a href="https://bikeshaving.org">Bike Shaving</a> project
 						</p>
 					</footer>
 				</main>
