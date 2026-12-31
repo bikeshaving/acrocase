@@ -57,8 +57,13 @@ function buildExceptionPatterns(exceptions: string[]): ExceptionPattern[] {
   for (const correct of exceptions) {
     const incorrect = correct.toUpperCase();
     if (incorrect !== correct) {
+      // Only a whole word counts. Inside a longer run of capitals the match
+      // is part of another acronym, at either end: UUID and SSID, IDE and IDL.
       patterns.push({
-        pattern: new RegExp(`${incorrect}(?=[A-Z]|$|[^a-zA-Z])`, 'g'),
+        pattern: new RegExp(
+          `(?<![A-Z])${incorrect}(?=[A-Z][a-z]|$|[^a-zA-Z])`,
+          'g',
+        ),
         incorrect,
         correct,
       });

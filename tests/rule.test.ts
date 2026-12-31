@@ -53,6 +53,12 @@ test('reports miscased acronyms through the rule API', () => {
       'const ID = Symbol();',
       'const HTML_URL = "";',
 
+      // ID inside a longer run of capitals belongs to another acronym,
+      // known to the dictionary or not.
+      'const requestUUID = 1;',
+      'const networkSSID = 1;',
+      'const openIDEWindow = 1;',
+
       // Names declared elsewhere are not ours to judge.
       "import { parseUrl } from './m';\nparseUrl();",
       'const { parseUrl } = obj;',
@@ -98,6 +104,8 @@ test('reports miscased acronyms through the rule API', () => {
 
       // ID reads as an initialism but abbreviates "identifier".
       { code: 'const getUserID = null;', errors: [exception] },
+      { code: 'const isIDAvailable = true;', errors: [exception] },
+      { code: 'class IDToken {}', errors: [exception] },
     ],
   });
 });
